@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen Proceso de Toma de Requisitos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .titulo-principal {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .pizarra {
+            background: #f5f5dc;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .seccion {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 3px solid #f5576c;
+        }
+        
+        .seccion:last-child {
+            border-bottom: none;
+        }
+        
+        .seccion-titulo {
+            font-size: 1.8em;
+            color: #f5576c;
+            margin-bottom: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .icono {
+            font-size: 1.5em;
+        }
+        
+        .contenido {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #f5576c;
+        }
+        
+        .definicion {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #ff6f00;
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+        
+        .proceso-diagrama {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .proceso-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid white;
+        }
+        
+        .proceso-numero {
+            background: white;
+            color: #667eea;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .dificultades {
+            background: #ffe0e0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #d32f2f;
+        }
+        
+        .dificultad-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid #f44336;
+        }
+        
+        .dificultad-titulo {
+            font-weight: bold;
+            color: #c62828;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+        
+        .tecnicas-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .tecnica-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .tecnica-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tecnica-titulo {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        
+        .tecnica-desc {
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+        
+        .ejemplo {
+            background: #f0fff4;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .ejemplo-titulo {
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+        
+        .ventajas-desventajas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .ventajas {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            border: 3px solid #4CAF50;
+        }
+        
+        .desventajas {
+            background: #ffebee;
+            padding: 20px;
+            border-radius: 10px;
+            border: 3px solid #f44336;
+        }
+        
+        .box-titulo {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .ventajas .box-titulo {
+            color: #2e7d32;
+        }
+        
+        .desventajas .box-titulo {
+            color: #c62828;
+        }
+        
+        .nota-importante {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ff9800;
+            margin: 15px 0;
+        }
+        
+        .nota-titulo {
+            font-weight: bold;
+            color: #f57f17;
+            margin-bottom: 8px;
+        }
+        
+        .checklist {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .checklist-item {
+            background: white;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 4px solid #2196F3;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkmark {
+            color: #4CAF50;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .estructura-doc {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 3px solid #9c27b0;
+        }
+        
+        .capitulo {
+            background: white;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border-left: 5px solid #9c27b0;
+        }
+        
+        .capitulo-numero {
+            background: #9c27b0;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 15px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+        
+        .capitulo-titulo {
+            font-weight: bold;
+            color: #6a1b9a;
+            margin-bottom: 5px;
+        }
+        
+        .validacion-checks {
+            display: grid;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .check-card {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 10px;
+        }
+        
+        .check-titulo {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        
+        .etapas-cambio {
+            background: #e8eaf6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .etapa {
+            background: white;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border-left: 5px solid #3f51b5;
+        }
+        
+        .etapa-titulo {
+            font-weight: bold;
+            color: #283593;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+        
+        ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .formula-historia {
+            background: #e1f5fe;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #01579b;
+            margin: 15px 0;
+            border: 3px dashed #0288d1;
+        }
+        
+        .tabla-comparacion {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .tabla-comparacion th {
+            background: #f5576c;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .tabla-comparacion td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            background: white;
+        }
+        
+        .tabla-comparacion tr:hover td {
+            background: #f5f5f5;
+        }
+
+        @media (max-width: 768px) {
+            .tecnicas-grid, .ventajas-desventajas {
+                grid-template-columns: 1fr;
+            }
+            
+            .titulo-principal {
+                font-size: 1.8em;
+            }
+            
+            .pizarra {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="titulo-principal">🔍 PROCESO DE TOMA DE REQUISITOS</h1>
+        
+        <div class="pizarra">
+            <!-- Sección 1: Introducción -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">💡</span>
+                    INTRODUCCIÓN: LO MÁS IMPORTANTE
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>🎯 PUNTOS CLAVE:</strong>
+                        <ul style="margin-top: 15px;">
+                            <li>La captura de requerimientos es <strong>LO MÁS IMPORTANTE</strong> de la ingeniería de software</li>
+                            <li>Los requerimientos deben ser <strong>MEDIBLES</strong></li>
+                            <li>Los requerimientos son <strong>CAMBIANTES</strong> (deben gestionarse)</li>
+                            <li>Existen distintos tipos y clasificaciones de requisitos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="proceso-diagrama">
+                        <div style="text-align: center; font-size: 1.3em; font-weight: bold; margin-bottom: 20px;">
+                            📋 LAS 4 ACTIVIDADES DEL PROCESO DE CAPTURA
+                        </div>
+                        
+                        <div class="proceso-item">
+                            <div class="proceso-numero">ACTIVIDAD 1</div>
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 8px;">ESTUDIO DE FACTIBILIDAD</div>
+                            <p style="line-height: 1.6;">
+                                Determinar si el proyecto es viable técnica, económica y operacionalmente.
+                            </p>
+                        </div>
+                        
+                        <div class="proceso-item">
+                            <div class="proceso-numero">ACTIVIDAD 2</div>
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 8px;">ADQUISICIÓN Y ANÁLISIS (ELICITACIÓN)</div>
+                            <p style="line-height: 1.6;">
+                                Descubrir, entender, clasificar y priorizar los requisitos con los stakeholders.
+                            </p>
+                        </div>
+                        
+                        <div class="proceso-item">
+                            <div class="proceso-numero">ACTIVIDAD 3</div>
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 8px;">ESPECIFICACIÓN</div>
+                            <p style="line-height: 1.6;">
+                                Documentar los requisitos de forma clara, completa y sin ambigüedades.
+                            </p>
+                        </div>
+                        
+                        <div class="proceso-item">
+                            <div class="proceso-numero">ACTIVIDAD 4</div>
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 8px;">VALIDACIÓN</div>
+                            <p style="line-height: 1.6;">
+                                Verificar que los requisitos definen el sistema que el cliente realmente quiere.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 2: Elicitación de Requisitos -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">🎤</span>
+                    ELICITACIÓN DE REQUISITOS
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>¿Qué es la Elicitación?</strong>
+                        <br><br>
+                        El objetivo es <strong>entender cómo los stakeholders utilizarán el sistema</strong> para hacer soporte a su trabajo.
+                    </div>
+                    
+                    <div class="dificultades">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #c62828; margin-bottom: 20px; text-align: center;">
+                            ⚠️ ¿POR QUÉ ES UN PROCESO DIFÍCIL?
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">❌ PROBLEMA 1: Los stakeholders no saben lo que quieren</div>
+                            <ul style="margin-top: 8px; color: #333;">
+                                <li>Solo saben expresarse en términos generales</li>
+                                <li>Pueden hacer demandas poco realistas</li>
+                                <li>No saben qué es factible y qué no</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">❌ PROBLEMA 2: Conocimiento implícito</div>
+                            <ul style="margin-top: 8px; color: #333;">
+                                <li>Los stakeholders expresan requisitos de forma natural</li>
+                                <li>Dan por sentado conocimiento que no explican</li>
+                                <li>Los ingenieros de requisitos (IR) sin experiencia en el dominio pueden no comprenderlos</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">❌ PROBLEMA 3: Diferentes stakeholders, diferentes formas</div>
+                            <ul style="margin-top: 8px; color: #333;">
+                                <li>Expresan requisitos de maneras distintas</li>
+                                <li>Pueden tener requisitos contradictorios</li>
+                                <li>Los IR deben descubrir todas las fuentes</li>
+                                <li>Deben identificar puntos en común y conflictos</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">❌ PROBLEMA 4: Factores políticos</div>
+                            <ul style="margin-top: 8px; color: #333;">
+                                <li>Influyen en los requisitos del sistema</li>
+                                <li>Gerentes pueden exigir requisitos específicos para aumentar su influencia</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">❌ PROBLEMA 5: Entorno cambiante</div>
+                            <ul style="margin-top: 8px; color: #333;">
+                                <li>El entorno económico y empresarial cambia constantemente</li>
+                                <li>La importancia de requisitos puede cambiar</li>
+                                <li>Pueden surgir nuevos requisitos de stakeholders no considerados inicialmente</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="proceso-diagrama" style="margin-top: 30px;">
+                        <div style="text-align: center; font-size: 1.3em; font-weight: bold; margin-bottom: 20px;">
+                            🔄 EL PROCESO DE ELICITACIÓN Y ANÁLISIS
+                        </div>
+                        
+                        <div class="proceso-item">
+                            <div class="proceso-numero">PASO 1</div>
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 8px;">DESCUBRIMIENTO Y ENTENDIMIENTO</div>
+                            <p style="line-height: 1.6;">
+                                Proceso de interacción con los stakeholders para descubrir sus requisitos. También se descubren los requisitos de dominio y la documentación existente.
+                            </p>
+                        </div>
+                        
+                        <div class="proceso-item">
+                            <div class="proceso-numero">PASO 2</div>
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 8px;">CLASIFICACIÓN Y ORGANIZACIÓN</div>
+                            <p style="line-height: 1.6;">
+                                Se toman los requisitos no organizados y se relacionan y estructuran en grupos coherentes.
+                            </p>
+                        </div>
+                        
+                        <div class="proceso-item">
+                            <div class="proceso-numero">PASO 3</div>
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 8px;">PRIORIZACIÓN Y NEGOCIACIÓN</div>
+                            <p style="line-height: 1.6;">
+                                Inevitablemente, múltiples stakeholders generan conflictos. Las partes interesadas deben reunirse para resolver diferencias y acordar requisitos de compromiso.
+                            </p>
+                        </div>
+                        
+                        <div class="proceso-item">
+                            <div class="proceso-numero">PASO 4</div>
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 8px;">DOCUMENTACIÓN</div>
+                            <p style="line-height: 1.6;">
+                                La documentación es la entrada necesaria para la siguiente etapa. Se produce un borrador inicial usando lenguaje simple y diagramas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 3: Técnicas de Elicitación -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">🛠️</span>
+                    TÉCNICAS DE ELICITACIÓN DE REQUISITOS
+                </div>
+                <div class="contenido">
+                    <div class="tecnicas-grid">
+                        <div class="tecnica-card">
+                            <div class="tecnica-titulo">🎤 ENTREVISTAS</div>
+                            <div class="tecnica-desc">
+                                Forma tradicional. Los IR hacen preguntas a stakeholders sobre el uso del sistema.
+                            </div>
+                        </div>
+                        
+                        <div class="tecnica-card">
+                            <div class="tecnica-titulo">👀 ETNOGRAFÍA</div>
+                            <div class="tecnica-desc">
+                                Método que registra prácticas culturales y acciones de grupos humanos observando su trabajo diario.
+                            </div>
+                        </div>
+                        
+                        <div class="tecnica-card">
+                            <div class="tecnica-titulo">📖 ESCENARIOS</div>
+                            <div class="tecnica-desc">
+                                Permite saber qué pasará con el sistema si se hace tal cosa. Describe cómo se usa para una tarea específica.
+                            </div>
+                        </div>
+                        
+                        <div class="tecnica-card">
+                            <div class="tecnica-titulo">📝 HISTORIAS DE USUARIO</div>
+                            <div class="tecnica-desc">
+                                Historias cortas con alto nivel de funcionalidad. Muy usadas en metodologías ágiles.
+                            </div>
+                        </div>
+                        
+                        <div class="tecnica-card">
+                            <div class="tecnica-titulo">🎨 PROTOTIPOS</div>
+                            <div class="tecnica-desc">
+                                Técnica valiosa para aclarar requisitos ambiguos. Pueden ser desde bocetos en papel hasta versiones beta.
+                            </div>
+                        </div>
+                        
+                        <div class="tecnica-card">
+                            <div class="tecnica-titulo">👥 REUNIONES FACILITADAS</div>
+                            <div class="tecnica-desc">
+                                Genera un efecto de suma, donde las personas aportan más que estando solas.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 4: Entrevistas en Detalle -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">🎤</span>
+                    ENTREVISTAS: LA TÉCNICA TRADICIONAL
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>Características de las Entrevistas:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Pueden ser <strong>formales</strong> o <strong>informales</strong></li>
+                            <li>Los requisitos se derivan de las respuestas</li>
+                            <li>En la práctica se busca una mezcla de ambos tipos</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px; border-radius: 15px; color: white; margin: 20px 0;">
+                        <div style="font-size: 1.3em; font-weight: bold; margin-bottom: 20px; text-align: center;">
+                            📊 TIPOS DE ENTREVISTAS
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 18px; border-radius: 10px; margin: 15px 0;">
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 10px;">❓ PREGUNTAS CERRADAS</div>
+                            <p style="line-height: 1.6;">
+                                Se responden un set <strong>predeterminado</strong> de preguntas.
+                                <br><br>
+                                <strong>Ejemplo:</strong> "¿El sistema debe generar reportes mensuales? Sí/No"
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 18px; border-radius: 10px;">
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 10px;">💬 PREGUNTAS ABIERTAS</div>
+                            <p style="line-height: 1.6;">
+                                Los IR exploran los problemas de los stakeholders, desarrollando una mejor comprensión del sistema.
+                                <br><br>
+                                <strong>Ejemplo:</strong> "¿Cuáles son los principales desafíos en su trabajo diario?"
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">💡 ESTRATEGIA RECOMENDADA</div>
+                        <p style="line-height: 1.7;">
+                            Normalmente se empieza con <strong>preguntas cerradas</strong>, las cuales dan pie a <strong>preguntas más abiertas</strong>.
+                        </p>
+                    </div>
+                    
+                    <div class="ventajas-desventajas">
+                        <div class="ventajas">
+                            <div class="box-titulo">✅ VENTAJAS</div>
+                            <ul style="line-height: 1.8;">
+                                <li>Buenas para saber qué necesitan los stakeholders</li>
+                                <li>La gente es feliz de hablar de su trabajo</li>
+                                <li>Suelen ser felices en las entrevistas</li>
+                                <li>Interacción directa con usuarios</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="desventajas">
+                            <div class="box-titulo">❌ DESVENTAJAS</div>
+                            <ul style="line-height: 1.8;">
+                                <li>Sin prototipo, es difícil sacar requisitos específicos</li>
+                                <li>Especialistas usan jerga propia difícil de entender</li>
+                                <li>Stakeholders omiten explicar cosas familiares para ellos</li>
+                                <li>No es eficaz para obtener restricciones organizacionales</li>
+                                <li>La gente no discute temas organizacionales fácilmente</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #1565c0; margin-bottom: 15px; text-align: center;">
+                            ✔️ PARA QUE LA ENTREVISTA SEA EFICAZ
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <span><strong>Tener la mente abierta</strong> y evitar ideas preconcebidas sobre los requisitos. Estar dispuesto a cambiar de opinión.</span>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <span><strong>Incitar al entrevistado</strong> a iniciar las discusiones. Usar preguntas "trampolín".</span>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <span><strong>Dar contexto:</strong> Preguntar "Dime qué es lo que quieres" no suele traer buenos resultados.</span>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <span>A la gente le sale más fácil hablar en un <strong>contexto definido</strong> que en términos generales.</span>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <span>Las entrevistas <strong>por sí solas no suelen utilizarse</strong>. Normalmente se hacen con alguna otra técnica.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 5: Etnografía -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">👀</span>
+                    ETNOGRAFÍA: OBSERVACIÓN DEL TRABAJO REAL
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>¿Qué es la Etnografía?</strong>
+                        <br><br>
+                        Hace el estudio para comprender los procesos operativos y ayuda a derivar requisitos para respaldar estos procesos. Se <strong>observa el día a día</strong> y se toman notas de las tareas reales que se realizan.
+                    </div>
+                    
+                    <div class="ejemplo">
+                        <div class="ejemplo-titulo">💡 VALOR DE LA ETNOGRAFÍA</div>
+                        <p style="line-height: 1.7;">
+                            Ayuda a descubrir <strong>requisitos implícitos</strong> del sistema que reflejan cómo realmente trabaja la gente, no cómo dicen que trabajan.
+                        </p>
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">⚠️ PUNTOS CLAVE</div>
+                        <ul style="margin-top: 10px; line-height: 1.7;">
+                            <li>Los <strong>software no existen de forma aislada</strong></li>
+                            <li>Los requisitos pueden ser generados o restringidos por un <strong>entorno social</strong></li>
+                            <li>Muchos software fallan porque no tienen bien definidos el tema social</li>
+                            <li>Los factores organizacionales afectan al funcionamiento</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #fff3e0; padding: 20px; border-radius: 10px; border-left: 5px solid #ff6f00; margin: 20px 0;">
+                        <div style="font-weight: bold; color: #ff6f00; margin-bottom: 12px; font-size: 1.1em;">
+                            📚 DATO HISTÓRICO
+                        </div>
+                        <p style="line-height: 1.7; color: #333;">
+                            <strong>Suchman (1983)</strong> utilizó por primera vez la etnografía para entender el trabajo de oficina, descubriendo que las prácticas laborales eran <strong>más complejas, ricas y dinámicas</strong> que los sistemas de automatización de oficinas sugerían.
+                        </p>
+                    </div>
+                    
+                    <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <div style="font-weight: bold; color: #2e7d32; margin-bottom: 15px; font-size: 1.2em;">
+                            ✅ ¿CUÁNDO ES ÚTIL LA ETNOGRAFÍA?
+                        </div>
+                        <ul style="line-height: 1.8; color: #333;">
+                            <li><strong>Requisitos derivados</strong> de la forma que realmente las personas trabajan</li>
+                            <li><strong>Requisitos de cooperación:</strong> Conocimiento de las actividades de otras personas</li>
+                            <li>Se puede <strong>mezclar con desarrollo de prototipos</strong></li>
+                            <li><strong>Útil para sistemas existentes</strong> que se quieren mejorar</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="nota-importante" style="border-left-color: #d32f2f;">
+                        <div class="nota-titulo" style="color: #d32f2f;">⚠️ LIMITACIÓN IMPORTANTE</div>
+                        <p style="line-height: 1.7;">
+                            La etnografía es útil para sistemas existentes, pero <strong>NO es útil para innovar</strong> o crear sistemas completamente nuevos.
+                        </p>
+                    </div>
+                    
+                    <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <div style="font-weight: bold; color: #1565c0; margin-bottom: 12px; font-size: 1.1em;">
+                            🤔 PROBLEMA CON LAS PERSONAS
+                        </div>
+                        <p style="line-height: 1.7; color: #333;">
+                            Las personas entienden su trabajo, pero <strong>les cuesta relacionarlo</strong> con el trabajo de los demás. Por eso la observación es tan importante.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 6: Escenarios -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">📖</span>
+                    ESCENARIOS: CONTEXTUALIZANDO EL SISTEMA
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>¿Qué son los Escenarios?</strong>
+                        <br><br>
+                        Describen cómo el sistema puede ser utilizado para una <strong>tarea en específico</strong>. A las personas les cuesta imaginar las cosas desde lo abstracto y pueden llevar mejor sus ideas bajo un contexto.
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); padding: 25px; border-radius: 15px; color: white; margin: 20px 0;">
+                        <div style="font-size: 1.3em; font-weight: bold; margin-bottom: 15px; text-align: center;">
+                            ❓ PREGUNTAS QUE SE FORMULAN
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; text-align: center;">
+                                <strong style="font-size: 1.2em;">¿Qué pasaría si...?</strong>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; text-align: center;">
+                                <strong style="font-size: 1.2em;">¿Cómo se hace esto?</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">💡 NOTA</div>
+                        <p style="line-height: 1.7;">
+                            El uso más común de los escenarios es mediante los <strong>Casos de Uso</strong>. Los escenarios suelen ser estructurados con información específica, como entradas y salidas.
+                        </p>
+                    </div>
+                    
+                    <div style="background: #f3e5f5; padding: 25px; border-radius: 15px; border: 3px solid #9c27b0; margin: 20px 0;">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #6a1b9a; margin-bottom: 20px; text-align: center;">
+                            📋 COMPONENTES DE UN ESCENARIO
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 12px 0; border-left: 5px solid #9c27b0;">
+                            <div style="font-weight: bold; color: #6a1b9a;">3. Descripción de sus productos y el destino</div>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 12px 0; border-left: 5px solid #9c27b0;">
+                            <div style="font-weight: bold; color: #6a1b9a;">4. Información necesaria para el cómputo</div>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 12px 0; border-left: 5px solid #9c27b0;">
+                            <div style="font-weight: bold; color: #6a1b9a;">5. Descripción de la acción a tomar</div>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 12px 0; border-left: 5px solid #9c27b0;">
+                            <div style="font-weight: bold; color: #6a1b9a;">6. Precondición y Postcondición (si se usa enfoque funcional)</div>
+                            <p style="color: #333; margin-top: 8px; line-height: 1.6;">
+                                <strong>Precondición:</strong> Qué debe ser verdadero antes de llamar a la función
+                                <br>
+                                <strong>Postcondición:</strong> Qué es verdadero después de llamar a la función
+                            </p>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 12px 0; border-left: 5px solid #9c27b0;">
+                            <div style="font-weight: bold; color: #6a1b9a;">7. Descripción de efectos secundarios (si los hubiere)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">📊 COMPLEMENTOS VISUALES</div>
+                        <p style="line-height: 1.7;">
+                            El lenguaje natural puede traer ambigüedad o volverse muy complejo de entender, por eso se recomienda que debe ser acompañado de:
+                        </p>
+                        <ul style="margin-top: 10px; line-height: 1.7;">
+                            <li><strong>Tablas:</strong> Útiles cuando hay varias situaciones alternativas</li>
+                            <li><strong>Modelos gráficos:</strong> Muestran cómo proceden los cálculos</li>
+                            <li><strong>Diagramas de estado:</strong> Muestran cómo cambia el estado del sistema</li>
+                            <li><strong>Diagramas de interacción:</strong> Muestran cómo interactúan los usuarios</li>
+                            <li><strong>Diagramas de secuencia:</strong> Muestran secuencias de acciones</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 13: Casos de Uso -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">🎭</span>
+                    CASOS DE USO
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>¿Qué son los Casos de Uso?</strong>
+                        <br><br>
+                        Una forma de describir las <strong>interacciones entre los usuarios y un sistema</strong> utilizando un modelo gráfico y texto estructurado.
+                    </div>
+                    
+                    <div style="background: #fff3e0; padding: 20px; border-radius: 10px; border-left: 5px solid #ff6f00; margin: 20px 0;">
+                        <div style="font-weight: bold; color: #ff6f00; margin-bottom: 12px; font-size: 1.1em;">
+                            📚 ORIGEN
+                        </div>
+                        <p style="line-height: 1.7; color: #333;">
+                            Se introdujeron por primera vez en el <strong>método Objectory (Jacobsen et al. 1993)</strong> y ahora se han convertido en una característica fundamental del <strong>Lenguaje de Modelado Unificado (UML)</strong>.
+                        </p>
+                    </div>
+                    
+                    <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <div style="font-weight: bold; color: #1565c0; margin-bottom: 15px; font-size: 1.2em;">
+                            🎯 EN SU FORMA MÁS SIMPLE
+                        </div>
+                        <p style="line-height: 1.7; color: #333;">
+                            Un caso de uso identifica a los <strong>actores involucrados</strong> en una interacción y <strong>nombra el tipo de interacción</strong>. Luego agrega información adicional que describe la interacción con el sistema.
+                        </p>
+                    </div>
+                    
+                    <div style="background: #f3e5f5; padding: 25px; border-radius: 15px; border: 3px solid #9c27b0; margin: 20px 0;">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #6a1b9a; margin-bottom: 20px; text-align: center;">
+                            📋 DOCUMENTACIÓN DE CASOS DE USO
+                        </div>
+                        
+                        <div style="background: white; padding: 18px; border-radius: 10px; margin: 15px 0;">
+                            <div style="font-weight: bold; color: #6a1b9a; margin-bottom: 12px; font-size: 1.1em;">
+                                📊 Diagrama de Casos de Uso de Alto Nivel
+                            </div>
+                            <ul style="line-height: 1.7; color: #333;">
+                                <li><strong>Actores:</strong> Se representan como figuras de palitos (pueden ser humanos u otros sistemas)</li>
+                                <li><strong>Interacciones:</strong> Se representan como elipses con nombre</li>
+                                <li><strong>Relaciones:</strong> Las líneas vinculan a los actores con la interacción</li>
+                                <li><strong>Representa:</strong> Todas las posibles interacciones descritas en los requisitos del sistema</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="dificultades">
+                        <div style="font-size: 1.2em; font-weight: bold; color: #c62828; margin-bottom: 15px;">
+                            ⚠️ PROBLEMAS CON LOS CASOS DE USO
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">❌ PROBLEMA 1: Demasiado detallados</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Son demasiado detallados para ser útiles en la <strong>discusión de requisitos</strong>.
+                            </p>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">❌ PROBLEMA 2: Comprensión limitada</div>
+                            <ul style="margin-top: 8px; color: #333; line-height: 1.6;">
+                                <li>Las partes interesadas no entienden el término "caso de uso"</li>
+                                <li>No encuentran útil el modelo gráfico</li>
+                                <li>A menudo no están interesados en descripción detallada de todas las interacciones</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">❌ PROBLEMA 3: Confusión en el nivel de detalle</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Algunas personas piensan que cada caso de uso es un único escenario de bajo nivel. Otros sugieren que cada caso de uso incluye un conjunto de escenarios relacionados (un escenario normal + escenarios para cada excepción).
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">💡 CUÁNDO SON MÁS ÚTILES</div>
+                        <p style="line-height: 1.7;">
+                            Los casos de uso son <strong>más útiles en el diseño de sistemas</strong> que en la ingeniería de requisitos. En la práctica, se pueden usar de cualquier manera.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 14: Documento de Requisitos -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">📚</span>
+                    DOCUMENTO DE ESPECIFICACIÓN DE REQUISITOS (SRS)
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>¿Qué es el SRS?</strong>
+                        <br><br>
+                        El <strong>documento de requisitos de software</strong> (a veces denominado especificación de requisitos de software o SRS) es una declaración oficial de lo que deben implementar los desarrolladores del sistema.
+                    </div>
+                    
+                    <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #4CAF50;">
+                        <div style="font-weight: bold; color: #2e7d32; margin-bottom: 15px; font-size: 1.2em;">
+                            📄 QUÉ PUEDE INCLUIR
+                        </div>
+                        <ul style="line-height: 1.8; color: #333;">
+                            <li>Requisitos del usuario para un sistema</li>
+                            <li>Especificación detallada de los requisitos del sistema</li>
+                            <li>A veces, ambos se integran en una sola descripción</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #fff3e0; padding: 20px; border-radius: 10px; border-left: 5px solid #ff6f00; margin: 20px 0;">
+                        <div style="font-weight: bold; color: #ff6f00; margin-bottom: 15px; font-size: 1.2em;">
+                            🎯 CUÁNDO SON ESENCIALES
+                        </div>
+                        <ul style="line-height: 1.8; color: #333;">
+                            <li>Cuando los sistemas se <strong>subcontratan</strong> para el desarrollo</li>
+                            <li>Cuando <strong>diferentes equipos</strong> desarrollan diferentes partes del sistema</li>
+                            <li>Cuando es <strong>obligatorio</strong> un análisis detallado de los requisitos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">⚡ ENFOQUE ÁGIL</div>
+                        <p style="line-height: 1.7; margin-bottom: 10px;">
+                            Los métodos ágiles argumentan que los requisitos cambian tan rápidamente que un documento de requisitos queda <strong>desactualizado</strong> tan pronto como se escribe.
+                        </p>
+                        <ul style="margin-top: 10px; line-height: 1.7;">
+                            <li>Recopilan requisitos de forma <strong>incremental</strong></li>
+                            <li>Los escriben en <strong>tarjetas o pizarras</strong> como historias breves</li>
+                            <li>El usuario <strong>prioriza</strong> estas historias para su implementación</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <div style="font-weight: bold; color: #1565c0; margin-bottom: 15px; font-size: 1.2em;">
+                            👥 USUARIOS DEL DOCUMENTO
+                        </div>
+                        <p style="line-height: 1.7; color: #333; margin-bottom: 15px;">
+                            El documento de requisitos tiene un <strong>conjunto diverso de usuarios</strong>, que van desde la alta dirección hasta los ingenieros responsables de desarrollar el software.
+                        </p>
+                        
+                        <table class="tabla-comparacion">
+                            <thead>
+                                <tr>
+                                    <th>Usuario</th>
+                                    <th>Uso del Documento</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Gerentes del Cliente</strong></td>
+                                    <td>Planificar ofertas y presupuesto del sistema</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Gerentes del Sistema</strong></td>
+                                    <td>Planificar desarrollo del sistema</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ingenieros del Sistema</strong></td>
+                                    <td>Entender el sistema a desarrollar</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ingenieros de Pruebas</strong></td>
+                                    <td>Desarrollar pruebas de validación</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ingenieros de Mantenimiento</strong></td>
+                                    <td>Entender el sistema y evolución</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="dificultades">
+                        <div style="font-size: 1.2em; font-weight: bold; color: #c62828; margin-bottom: 15px;">
+                            📊 NIVEL DE DETALLE SEGÚN EL CONTEXTO
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">🔐 SISTEMAS CRÍTICOS</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Necesitan requisitos <strong>detallados</strong> porque la seguridad y protección deben analizarse en detalle para encontrar posibles errores.
+                            </p>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">🏢 DESARROLLO EXTERNO (SUBCONTRATACIÓN)</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Las especificaciones deben ser <strong>detalladas y precisas</strong>.
+                            </p>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">🔄 DESARROLLO ITERATIVO INTERNO</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                El documento puede ser <strong>menos detallado</strong>. Se pueden agregar detalles y resolver ambigüedades durante el desarrollo.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="estructura-doc">
+                        <div style="font-size: 1.4em; font-weight: bold; color: #6a1b9a; margin-bottom: 20px; text-align: center;">
+                            📖 ESTRUCTURA DEL DOCUMENTO DE REQUISITOS
+                        </div>
+                        
+                        <div class="capitulo">
+                            <div class="capitulo-numero">Prefacio</div>
+                            <div class="capitulo-titulo">Lectores esperados y historial de versiones</div>
+                        </div>
+                        
+                        <div class="capitulo">
+                            <div class="capitulo-numero">Cap. 1</div>
+                            <div class="capitulo-titulo">INTRODUCCIÓN</div>
+                            <p style="color: #555; margin-top: 8px;">Propósito y alcance del sistema, objetivos de negocio</p>
+                        </div>
+                        
+                        <div class="capitulo">
+                            <div class="capitulo-numero">Cap. 2</div>
+                            <div class="capitulo-titulo">DESCRIPCIÓN GENERAL</div>
+                            <p style="color: #555; margin-top: 8px;">Contexto del sistema, perspectiva del negocio</p>
+                        </div>
+                        
+                        <div class="capitulo">
+                            <div class="capitulo-numero">Cap. 3</div>
+                            <div class="capitulo-titulo">REQUISITOS FUNCIONALES</div>
+                            <p style="color: #555; margin-top: 8px;">Descripción detallada de los servicios del sistema</p>
+                        </div>
+                        
+                        <div class="capitulo">
+                            <div class="capitulo-numero">Cap. 4</div>
+                            <div class="capitulo-titulo">REQUISITOS NO FUNCIONALES</div>
+                            <p style="color: #555; margin-top: 8px;">Restricciones, rendimiento, seguridad, etc.</p>
+                        </div>
+                        
+                        <div class="capitulo">
+                            <div class="capitulo-numero">Cap. 5</div>
+                            <div class="capitulo-titulo">EVOLUCIÓN DEL SISTEMA</div>
+                            <p style="color: #555; margin-top: 8px;">Supuestos fundamentales y cambios anticipados</p>
+                        </div>
+                        
+                        <div class="capitulo">
+                            <div class="capitulo-numero">Apéndices</div>
+                            <div class="capitulo-titulo">INFORMACIÓN ADICIONAL</div>
+                            <p style="color: #555; margin-top: 8px;">Glosario, modelos de hardware, bases de datos</p>
+                        </div>
+                        
+                        <div class="capitulo">
+                            <div class="capitulo-numero">Índice</div>
+                            <div class="capitulo-titulo">ÍNDICES DEL DOCUMENTO</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 15: Validación de Requisitos -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">✅</span>
+                    VALIDACIÓN DE REQUISITOS
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>¿Qué es la Validación de Requisitos?</strong>
+                        <br><br>
+                        Es el proceso de comprobar que los requisitos definen el sistema que el cliente <strong>realmente quiere</strong>.
+                    </div>
+                    
+                    <div class="nota-importante" style="border-left-color: #d32f2f;">
+                        <div class="nota-titulo" style="color: #d32f2f;">🚨 MUY IMPORTANTE: COSTO DE LOS ERRORES</div>
+                        <p style="line-height: 1.7;">
+                            El costo de solucionar un problema de requisitos haciendo un cambio en el sistema suele ser <strong>MUCHO MAYOR</strong> que reparar errores de diseño o codificación.
+                            <br><br>
+                            Un cambio en los requisitos generalmente significa que también se debe cambiar el <strong>diseño y la implementación</strong> del sistema.
+                        </p>
+                    </div>
+                    
+                    <div class="validacion-checks">
+                        <div class="check-card">
+                            <div class="check-titulo">✓ VERIFICACIONES DE VALIDEZ</div>
+                            <p style="line-height: 1.6; margin-top: 8px;">
+                                ¿Las funciones propuestas son realmente las que necesitan los usuarios? ¿Los requisitos reflejan las necesidades reales?
+                            </p>
+                        </div>
+                        
+                        <div class="check-card">
+                            <div class="check-titulo">✓ COMPROBACIONES DE COHERENCIA</div>
+                            <p style="line-height: 1.6; margin-top: 8px;">
+                                ¿Hay conflictos entre requisitos? ¿Se contradicen entre sí?
+                            </p>
+                        </div>
+                        
+                        <div class="check-card">
+                            <div class="check-titulo">✓ VERIFICACIONES DE INTEGRIDAD</div>
+                            <p style="line-height: 1.6; margin-top: 8px;">
+                                ¿Están incluidas todas las funciones requeridas por el cliente? ¿Falta algo?
+                            </p>
+                        </div>
+                        
+                        <div class="check-card">
+                            <div class="check-titulo">✓ VERIFICACIONES DE REALISMO</div>
+                            <p style="line-height: 1.6; margin-top: 8px;">
+                                ¿Los requisitos pueden implementarse con el presupuesto y tecnología disponibles?
+                            </p>
+                        </div>
+                        
+                        <div class="check-card">
+                            <div class="check-titulo">✓ VERIFICABILIDAD</div>
+                            <p style="line-height: 1.6; margin-top: 8px;">
+                                ¿Los requisitos se pueden verificar? ¿Se pueden realizar pruebas para demostrar que se cumplen?
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px; border-radius: 15px; color: white; margin: 20px 0;">
+                        <div style="font-size: 1.3em; font-weight: bold; margin-bottom: 20px; text-align: center;">
+                            🛠️ TÉCNICAS DE VALIDACIÓN
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 18px; border-radius: 10px; margin: 15px 0;">
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 10px;">📋 REVISIONES DE REQUISITOS</div>
+                            <p style="line-height: 1.6;">
+                                Los requisitos son analizados por un <strong>equipo de revisores</strong> que verifican errores e inconsistencias.
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 18px; border-radius: 10px; margin: 15px 0;">
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 10px;">🎨 CREACIÓN DE PROTOTIPOS</div>
+                            <p style="line-height: 1.6;">
+                                Implica desarrollar un <strong>modelo ejecutable</strong> de un sistema y usarlo con usuarios finales y clientes para ver si cumple con sus necesidades y expectativas.
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 18px; border-radius: 10px;">
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 10px;">🧪 GENERACIÓN DE CASOS DE PRUEBA</div>
+                            <p style="line-height: 1.6;">
+                                Los requisitos deben ser <strong>comprobables</strong>. Si las pruebas para los requisitos se diseñan como parte del proceso de validación, si una prueba es difícil o imposible de diseñar, esto generalmente significa que los requisitos serán difíciles de implementar y deben reconsiderarse.
+                                <br><br>
+                                <strong>Desarrollo basado en pruebas (TDD):</strong> Desarrollar pruebas a partir de los requisitos del usuario <strong>antes</strong> de escribir cualquier código.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="nota-importante" style="border-left-color: #ff9800;">
+                        <div class="nota-titulo" style="color: #f57f17;">⚠️ REALIDAD DE LA VALIDACIÓN</div>
+                        <p style="line-height: 1.7;">
+                            No debe subestimar los problemas que implica la validación de requisitos:
+                        </p>
+                        <ul style="margin-top: 10px; line-height: 1.7;">
+                            <li>Los usuarios necesitan <strong>visualizar el sistema en funcionamiento</strong></li>
+                            <li>Es difícil, incluso para profesionales expertos, realizar análisis abstracto</li>
+                            <li><strong>Rara vez</strong> se encuentran todos los problemas durante la validación</li>
+                            <li>Inevitablemente, se necesitarán <strong>más cambios</strong> después de acordar el documento</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 16: Cambios de Requisitos -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">🔄</span>
+                    CAMBIOS DE REQUISITOS
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>Realidad inevitable:</strong>
+                        <br><br>
+                        Los requisitos para los grandes sistemas de software <strong>siempre están cambiando</strong>. El problema no se puede definir por completo, los requisitos están destinados a ser incompletos.
+                    </div>
+                    
+                    <div style="background: #fff3e0; padding: 20px; border-radius: 10px; border-left: 5px solid #ff6f00; margin: 20px 0;">
+                        <div style="font-weight: bold; color: #ff6f00; margin-bottom: 15px; font-size: 1.2em;">
+                            📊 ¿POR QUÉ CAMBIAN LOS REQUISITOS?
+                        </div>
+                        <p style="line-height: 1.7; color: #333; margin-bottom: 12px;">
+                            Durante el proceso de desarrollo de software, la <strong>comprensión del problema</strong> por parte de las partes interesadas cambia constantemente. Los requisitos del sistema deben entonces evolucionar para reflejar esta nueva comprensión.
+                        </p>
+                    </div>
+                    
+                    <div class="dificultades">
+                        <div style="font-size: 1.2em; font-weight: bold; color: #c62828; margin-bottom: 15px; text-align: center;">
+                            🔄 CAUSAS DE LOS CAMBIOS EN LOS REQUISITOS
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">1️⃣ CAMBIOS EN EL ENTORNO EMPRESARIAL Y TÉCNICO</div>
+                            <ul style="margin-top: 8px; color: #333; line-height: 1.6;">
+                                <li>Se introduce nuevo hardware</li>
+                                <li>Se actualiza el hardware existente</li>
+                                <li>Necesidad de interconexión con otros sistemas</li>
+                                <li>Las prioridades comerciales cambian</li>
+                                <li>Nuevas leyes y regulaciones requieren cumplimiento</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">2️⃣ DIFERENCIAS ENTRE QUIÉN PAGA Y QUIÉN USA</div>
+                            <ul style="margin-top: 8px; color: #333; line-height: 1.6;">
+                                <li>Las personas que pagan y los usuarios <strong>rara vez son las mismas</strong></li>
+                                <li>Los clientes imponen requisitos debido a restricciones organizativas y presupuestarias</li>
+                                <li>Estos pueden <strong>entrar en conflicto</strong> con los requisitos del usuario final</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">3️⃣ COMUNIDAD DIVERSA DE STAKEHOLDERS</div>
+                            <ul style="margin-top: 8px; color: #333; line-height: 1.6;">
+                                <li>Los sistemas grandes tienen una <strong>comunidad diversa</strong> de partes interesadas</li>
+                                <li>Las partes interesadas tienen <strong>diferentes requisitos</strong></li>
+                                <li>Sus prioridades pueden ser conflictivas o contradictorias</li>
+                                <li>Los requisitos finales son inevitablemente un <strong>compromiso</strong></li>
+                                <li>Con la experiencia, el equilibrio de apoyo debe cambiarse</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #e3f2fd; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #1565c0; margin-bottom: 20px; text-align: center;">
+                            📋 GESTIÓN DE CAMBIOS: NECESARIA
+                        </div>
+                        <p style="line-height: 1.7; color: #333; margin-bottom: 15px;">
+                            A medida que los requisitos evolucionan, debe realizar un <strong>seguimiento</strong> de los requisitos individuales y mantener <strong>vínculos</strong> entre los requisitos dependientes para poder evaluar el impacto de los cambios.
+                        </p>
+                        <p style="line-height: 1.7; color: #333;">
+                            Se necesita un <strong>proceso formal</strong> para hacer propuestas de cambio y vincularlas a los requisitos del sistema. Este proceso de "gestión de requisitos" debe comenzar tan pronto como esté disponible una versión preliminar del documento de requisitos.
+                        </p>
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">⚡ ENFOQUE ÁGIL PARA CAMBIOS</div>
+                        <p style="line-height: 1.7; margin-bottom: 12px;">
+                            Los procesos de desarrollo ágil se han diseñado para <strong>hacer frente a los requisitos que cambian</strong> durante el proceso de desarrollo.
+                        </p>
+                        <ul style="margin-top: 10px; line-height: 1.7;">
+                            <li>Cuando un usuario propone un cambio, debe <strong>priorizarlo</strong></li>
+                            <li>Si es de alta prioridad, decide qué características se descartan para la siguiente iteración</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="nota-importante" style="border-left-color: #d32f2f;">
+                        <div class="nota-titulo" style="color: #d32f2f;">⚠️ PROBLEMA CON ENFOQUE ÁGIL</div>
+                        <p style="line-height: 1.7;">
+                            Los usuarios <strong>no son necesariamente las mejores personas</strong> para decidir si un cambio de requisitos es rentable o no.
+                            <br><br>
+                            Es mejor que una <strong>autoridad independiente</strong>, que pueda equilibrar las necesidades de todas las partes interesadas, decida sobre los cambios que deben ser aceptados.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 17: Planificación de la Gestión de Requisitos -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">📊</span>
+                    PLANIFICACIÓN DE LA GESTIÓN DE REQUISITOS
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>¿Qué es?</strong>
+                        <br><br>
+                        Se ocupa de establecer <strong>cómo se gestionará</strong> un conjunto de requisitos en evolución.
+                    </div>
+                    
+                    <div class="etapas-cambio">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #283593; margin-bottom: 20px; text-align: center;">
+                            📋 DURANTE LA ETAPA DE PLANIFICACIÓN, DEBE:
+                        </div>
+                        
+                        <div class="etapa">
+                            <div class="etapa-titulo">1️⃣ IDENTIFICACIÓN DE LOS REQUISITOS</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Cada requisito debe identificarse de manera <strong>única</strong> para que pueda cotejarse con otros requisitos y utilizarse en las evaluaciones de trazabilidad.
+                            </p>
+                        </div>
+                        
+                        <div class="etapa">
+                            <div class="etapa-titulo">2️⃣ PROCESO DE GESTIÓN DEL CAMBIO</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Conjunto de actividades que evalúan el <strong>impacto y el costo</strong> de los cambios.
+                            </p>
+                        </div>
+                        
+                        <div class="etapa">
+                            <div class="etapa-titulo">3️⃣ POLÍTICAS DE TRAZABILIDAD</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Estas políticas definen las <strong>relaciones</strong> entre cada requisito y entre los requisitos y el diseño del sistema que debe registrarse.
+                            </p>
+                        </div>
+                        
+                        <div class="etapa">
+                            <div class="etapa-titulo">4️⃣ SOPORTE DE HERRAMIENTAS</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                La gestión de requisitos implica el procesamiento de <strong>grandes cantidades de información</strong>. Las herramientas pueden ir desde sistemas especializados hasta hojas de cálculo compartidas y sistemas de bases de datos simples.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); padding: 25px; border-radius: 15px; color: white; margin: 20px 0;">
+                        <div style="font-size: 1.3em; font-weight: bold; margin-bottom: 20px; text-align: center;">
+                            🛠️ NECESITA SOPORTE DE HERRAMIENTAS PARA:
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 18px; border-radius: 10px; margin: 15px 0;">
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 10px;">💾 ALMACENAMIENTO DE REQUISITOS</div>
+                            <p style="line-height: 1.6;">
+                                Deben mantenerse en un almacén de datos <strong>administrado y seguro</strong> al que puedan acceder todos los involucrados en el proceso de ingeniería de requisitos.
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 18px; border-radius: 10px; margin: 15px 0;">
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 10px;">🔄 GESTIÓN DE CAMBIOS</div>
+                            <p style="line-height: 1.6;">
+                                El proceso de gestión de cambios se simplifica si está disponible el soporte de herramientas activas. Las herramientas pueden <strong>realizar un seguimiento</strong> de los cambios sugeridos y las respuestas a estas sugerencias.
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 18px; border-radius: 10px;">
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 10px;">🔗 GESTIÓN DE LA TRAZABILIDAD</div>
+                            <p style="line-height: 1.6;">
+                                El soporte de herramientas para la trazabilidad permite descubrir los <strong>requisitos relacionados</strong>.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">💡 HERRAMIENTAS SEGÚN TAMAÑO</div>
+                        <ul style="margin-top: 10px; line-height: 1.7;">
+                            <li><strong>Sistemas pequeños:</strong> No es necesario usar herramientas especializadas. Se puede respaldar mediante documentos web compartidos, hojas de cálculo y bases de datos.</li>
+                            <li><strong>Sistemas grandes:</strong> El soporte de herramientas más especializadas es necesario.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 18: Gestión de Cambios de Requisitos -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">🔧</span>
+                    GESTIÓN DE CAMBIOS DE REQUISITOS
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>¿Cuándo aplicar?</strong>
+                        <br><br>
+                        Debe aplicarse a <strong>todos los cambios propuestos</strong> a los requisitos de un sistema <strong>después de que se haya aprobado</strong> el documento de requisitos.
+                    </div>
+                    
+                    <div class="nota-importante" style="border-left-color: #d32f2f;">
+                        <div class="nota-titulo" style="color: #d32f2f;">🚨 ¿POR QUÉ ES ESENCIAL?</div>
+                        <p style="line-height: 1.7;">
+                            Es esencial porque necesita decidir si los <strong>beneficios de implementar nuevos requisitos</strong> superan los costos.
+                        </p>
+                    </div>
+                    
+                    <div class="etapas-cambio">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #283593; margin-bottom: 20px; text-align: center;">
+                            🔄 ETAPAS PRINCIPALES DEL PROCESO DE GESTIÓN DEL CAMBIO
+                        </div>
+                        
+                        <div class="etapa">
+                            <div class="etapa-titulo">ETAPA 1: ANÁLISIS DE PROBLEMAS Y ESPECIFICACIÓN DE CAMBIOS</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                En esta etapa se analiza el problema o la propuesta de cambio para comprobar que es <strong>válida</strong>.
+                            </p>
+                        </div>
+                        
+                        <div class="etapa">
+                            <div class="etapa-titulo">ETAPA 2: ANÁLISIS DE CAMBIOS Y COSTOS</div>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 12px;">
+                                El efecto del cambio propuesto se evalúa utilizando información de trazabilidad y conocimiento general de los requisitos del sistema.
+                            </p>
+                            <ul style="color: #333; line-height: 1.6;">
+                                <li>El <strong>costo</strong> de realizar el cambio se estima en términos de modificaciones al documento de requisitos</li>
+                                <li>Si es caso, al <strong>diseño e implementación</strong> del sistema</li>
+                                <li>Una vez completo este análisis, se <strong>toma una decisión</strong> sobre si se procede o no con el cambio</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="etapa">
+                            <div class="etapa-titulo">ETAPA 3: IMPLEMENTACIÓN DEL CAMBIO</div>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 12px;">
+                                Se modifica el documento de requisitos y, en su caso, el diseño e implementación del sistema.
+                            </p>
+                            <ul style="color: #333; line-height: 1.6;">
+                                <li>Debe <strong>organizar</strong> el documento de requisitos para que pueda realizar cambios sin tener que reescribirlo o reorganizarlo demasiado</li>
+                                <li>La capacidad de cambio en los documentos se logra <strong>minimizando las referencias externas</strong></li>
+                                <li>Hacer que las secciones del documento sean lo más <strong>modulares</strong> posible</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="dificultades">
+                        <div style="font-size: 1.2em; font-weight: bold; color: #c62828; margin-bottom: 15px;">
+                            ⚠️ CAMBIOS URGENTES: PELIGROS
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">❌ LA TENTACIÓN</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Si es necesario implementar urgentemente un nuevo requisito, siempre existe la tentación de <strong>cambiar el sistema primero</strong> y luego modificar retrospectivamente el documento de requisitos.
+                            </p>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">❌ EL PROBLEMA</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Esto conduce casi inevitablemente a que la especificación de requisitos y la implementación del sistema se <strong>desajusten</strong>.
+                            </p>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">❌ LA CONSECUENCIA</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Una vez que se han realizado cambios en el sistema, es <strong>fácil olvidarse</strong> de incluir estos cambios en el documento de requisitos.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">✅ CAMBIOS DE EMERGENCIA</div>
+                        <p style="line-height: 1.7;">
+                            En algunas circunstancias, se deben realizar <strong>cambios de emergencia</strong> en un sistema. En esos casos, es importante que actualice el documento de requisitos <strong>lo antes posible</strong> para incluir los requisitos revisados.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 19: Resumen Final -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">🎯</span>
+                    RESUMEN FINAL Y CONCEPTOS CLAVE
+                </div>
+                <div class="contenido">
+                    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 25px; border-radius: 15px;">
+                        <div style="font-size: 1.3em; font-weight: bold; margin-bottom: 20px; text-align: center;">
+                            ✨ PUNTOS CLAVE PARA RECORDAR
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                            <strong style="font-size: 1.1em;">🔄 Las 4 Actividades Principales</strong>
+                            <p style="margin-top: 10px; line-height: 1.7;">
+                                Estudio de Factibilidad → Elicitación y Análisis → Especificación → Validación
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                            <strong style="font-size: 1.1em;">🎤 La Elicitación es Difícil</strong>
+                            <p style="margin-top: 10px; line-height: 1.7;">
+                                Los stakeholders no saben lo que quieren, usan conocimiento implícito, tienen conflictos, hay factores políticos y el entorno cambia constantemente.
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                            <strong style="font-size: 1.1em;">🛠️ Múltiples Técnicas de Elicitación</strong>
+                            <p style="margin-top: 10px; line-height: 1.7;">
+                                Entrevistas (cerradas y abiertas), Etnografía (observación), Escenarios, Historias de Usuario, Prototipos, Reuniones Facilitadas. Cada una tiene sus ventajas y limitaciones.
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                            <strong style="font-size: 1.1em;">📝 La Especificación Requiere Cuidado</strong>
+                            <p style="margin-top: 10px; line-height: 1.7;">
+                                Usar lenguaje natural (expresivo pero ambiguo), especificaciones estructuradas, casos de uso. El documento SRS debe ser completo y servir a múltiples usuarios.
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                            <strong style="font-size: 1.1em;">✅ La Validación es CRÍTICA</strong>
+                            <p style="margin-top: 10px; line-height: 1.7;">
+                                Verificar validez, coherencia, integridad, realismo y verificabilidad. Usar revisiones, prototipos y casos de prueba. El costo de errores aquí es MUCHO MAYOR que en diseño o código.
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                            <strong style="font-size: 1.1em;">🔄 Los Cambios son Inevitables</strong>
+                            <p style="margin-top: 10px; line-height: 1.7;">
+                                Los requisitos SIEMPRE cambian. Necesita gestión formal: identificación única, proceso de cambios, trazabilidad, herramientas de soporte. Mantener documento y sistema sincronizados.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #fff3cd; padding: 20px; border-radius: 10px; margin-top: 25px; border-left: 5px solid #ff9800;">
+                        <div style="font-weight: bold; color: #f57f17; font-size: 1.2em; margin-bottom: 15px;">
+                            📊 COMPARACIÓN: ELICITACIÓN vs ESPECIFICACIÓN vs VALIDACIÓN
+                        </div>
+                        
+                        <table class="tabla-comparacion">
+                            <thead>
+                                <tr>
+                                    <th>Aspecto</th>
+                                    <th>Elicitación</th>
+                                    <th>Especificación</th>
+                                    <th>Validación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Objetivo</strong></td>
+                                    <td>Descubrir requisitos</td>
+                                    <td>Documentar requisitos</td>
+                                    <td>Verificar requisitos</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Participantes</strong></td>
+                                    <td>IR y stakeholders</td>
+                                    <td>IR y desarrolladores</td>
+                                    <td>Equipo de revisión</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Técnicas</strong></td>
+                                    <td>Entrevistas, etnografía, prototipos</td>
+                                    <td>Lenguaje natural, casos de uso, modelos</td>
+                                    <td>Revisiones, prototipos, pruebas</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Producto</strong></td>
+                                    <td>Requisitos identificados</td>
+                                    <td>Documento SRS</td>
+                                    <td>Requisitos validados</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Desafío</strong></td>
+                                    <td>Ambigüedad, conflictos</td>
+                                    <td>Claridad, completitud</td>
+                                    <td>Detectar todos los errores</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="background: #e3f2fd; padding: 25px; border-radius: 15px; margin-top: 25px; text-align: center;">
+                        <div style="font-size: 3em; margin-bottom: 15px;">📖</div>
+                        <div style="font-size: 1.3em; font-weight: bold; color: #1565c0; margin-bottom: 15px;">
+                            BIBLIOGRAFÍA
+                        </div>
+                        <div style="background: white; padding: 15px; border-radius: 8px; text-align: left;">
+                            <p style="line-height: 1.8;">
+                                <strong>Sommerville, Ian - Software Engineering:</strong>
+                                <br>• Capítulo 4.6 - Elicitación de requerimientos
+                                <br>• Capítulo 4.6 - Especificación de requerimientos
+                                <br>• Capítulo 4.6 - Validación de requerimientos
+                                <br>• Capítulo 4.6 - Cambios de requerimientos
+                                <br><br>
+                                <strong>Pressman, Roger S. - Software Engineering:</strong>
+                                <br>• Capítulo 8.3 - Elicitación de requerimientos
+                                <br>• Capítulo 8.4 - Desarrollando casos de uso
+                                <br><br>
+                                <strong>SWEBOK - Guide to the Software Engineering Body of Knowledge:</strong>
+                                <br>• Capítulo 1 - Requerimientos de Software
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div style="text-align: center; margin-top: 40px; padding: 20px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 15px; color: white;">
+                <div style="font-size: 1.5em; margin-bottom: 10px;">🎓</div>
+                <div style="font-size: 1.2em; font-weight: bold;">
+                    FUNDAMENTOS DE INGENIERÍA DE SOFTWARE
+                </div>
+                <div style="margin-top: 10px; font-size: 0.9em;">
+                    Clase 05 - Proceso de Toma de Requisitos
+                </div>
+                <div style="margin-top: 10px; font-size: 0.85em; opacity: 0.9;">
+                    Autores: Felipe Fuentes Bravo | Carlos Vera Escobar
+                </div>
+                <div style="margin-top: 15px; font-size: 0.85em; opacity: 0.9;">
+                    2024-02
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>d #9c27b0;">
+                            <div style="font-weight: bold; color: #6a1b9a; margin-bottom: 8px;">1️⃣ ESTADO INICIAL</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Una descripción de lo que el sistema y los usuarios esperan cuando comienza el escenario.
+                            </p>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 12px 0; border-left: 5px solid #9c27b0;">
+                            <div style="font-weight: bold; color: #6a1b9a; margin-bottom: 8px;">2️⃣ FLUJO NORMAL</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Una descripción del flujo normal de los eventos.
+                            </p>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 12px 0; border-left: 5px solid #9c27b0;">
+                            <div style="font-weight: bold; color: #6a1b9a; margin-bottom: 8px;">3️⃣ EXCEPCIONES</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Una descripción de lo que puede salir mal y cómo se pueden manejar los problemas resultantes.
+                            </p>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 12px 0; border-left: 5px solid #9c27b0;">
+                            <div style="font-weight: bold; color: #6a1b9a; margin-bottom: 8px;">4️⃣ ACTIVIDADES PARALELAS</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Información sobre otras actividades que pueden estar ocurriendo al mismo tiempo.
+                            </p>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 12px 0; border-left: 5px solid #9c27b0;">
+                            <div style="font-weight: bold; color: #6a1b9a; margin-bottom: 8px;">5️⃣ ESTADO FINAL</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Una descripción del estado del sistema cuando se finaliza el escenario.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 7: Historias de Usuario -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">📝</span>
+                    HISTORIAS DE USUARIO: ENFOQUE ÁGIL
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>¿Qué son las Historias de Usuario?</strong>
+                        <br><br>
+                        <ul style="margin-top: 10px;">
+                            <li>Similares a los escenarios, pero de desarrollo más <strong>narrativo</strong></li>
+                            <li>Comúnmente utilizadas en <strong>metodologías ágiles</strong></li>
+                            <li>Descripciones <strong>breves y de alto nivel</strong> de la funcionalidad requerida</li>
+                            <li>Expresadas en <strong>términos del cliente</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="formula-historia">
+                        Como &lt;rol&gt;, quiero &lt;objetivo/deseo&gt;<br>para que &lt;beneficio&gt;
+                    </div>
+                    
+                    <div class="ejemplo">
+                        <div class="ejemplo-titulo">📖 EJEMPLOS DE HISTORIAS DE USUARIO</div>
+                        
+                        <div style="background: #fff3e0; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #ff6f00;">
+                            <strong style="color: #ff6f00;">Historia 1:</strong>
+                            <p style="margin-top: 8px; color: #333; line-height: 1.6;">
+                                "Como <strong>estudiante</strong>, quiero <strong>buscar beneficios por categoría</strong> para que <strong>pueda encontrar rápidamente los que me interesan</strong>."
+                            </p>
+                        </div>
+                        
+                        <div style="background: #fff3e0; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #ff6f00;">
+                            <strong style="color: #ff6f00;">Historia 2:</strong>
+                            <p style="margin-top: 8px; color: #333; line-height: 1.6;">
+                                "Como <strong>administrador</strong>, quiero <strong>generar reportes de postulaciones</strong> para que <strong>pueda analizar las estadísticas del sistema</strong>."
+                            </p>
+                        </div>
+                        
+                        <div style="background: #fff3e0; padding: 15px; border-radius: 8px; border-left: 4px solid #ff6f00;">
+                            <strong style="color: #ff6f00;">Historia 3:</strong>
+                            <p style="margin-top: 8px; color: #333; line-height: 1.6;">
+                                "Como <strong>usuario registrado</strong>, quiero <strong>recibir notificaciones por email</strong> para que <strong>esté al tanto del estado de mis postulaciones</strong>."
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">🎯 CARACTERÍSTICAS CLAVE</div>
+                        <ul style="margin-top: 10px; line-height: 1.7;">
+                            <li>Contiene información <strong>suficiente</strong> para que los desarrolladores estimen el esfuerzo</li>
+                            <li>El objetivo es <strong>evitar desperdicios</strong> de requisitos detallados que se vuelven inválidos</li>
+                            <li>Se evita documentación extensa que queda obsoleta antes de implementarse</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 8: Prototipos -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">🎨</span>
+                    PROTOTIPOS: VISUALIZANDO EL SISTEMA
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>¿Qué son los Prototipos?</strong>
+                        <br><br>
+                        Similar a los escenarios, proporcionan a los usuarios un <strong>contexto</strong> dentro del cual pueden comprender mejor qué información necesitan proporcionar.
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 25px; border-radius: 15px; color: white; margin: 20px 0;">
+                        <div style="font-size: 1.3em; font-weight: bold; margin-bottom: 20px; text-align: center;">
+                            🎭 TIPOS DE PROTOTIPOS
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 18px; border-radius: 10px; margin: 15px 0;">
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 10px;">📄 BAJA FIDELIDAD</div>
+                            <ul style="line-height: 1.7;">
+                                <li>Maquetas en papel de diseños de pantalla</li>
+                                <li>Bocetos simples</li>
+                                <li>Wireframes básicos</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.2); padding: 18px; border-radius: 10px;">
+                            <div style="font-size: 1.1em; font-weight: bold; margin-bottom: 10px;">💻 ALTA FIDELIDAD</div>
+                            <ul style="line-height: 1.7;">
+                                <li>Versiones de prueba beta de productos</li>
+                                <li>Prototipos interactivos funcionales</li>
+                                <li>Mockups detallados</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">💡 RECOMENDACIÓN IMPORTANTE</div>
+                        <p style="line-height: 1.7;">
+                            A menudo se prefieren los <strong>prototipos de baja fidelidad</strong> para evitar que las partes interesadas se "anclen" en características menores e incidentales de un prototipo de mayor calidad que pueden limitar la flexibilidad del diseño de formas no deseadas.
+                        </p>
+                    </div>
+                    
+                    <div class="ejemplo">
+                        <div class="ejemplo-titulo">🎯 USOS DE LOS PROTOTIPOS</div>
+                        <ul style="line-height: 1.8;">
+                            <li><strong>Obtención de requisitos:</strong> Ayudar a identificar qué necesitan los usuarios</li>
+                            <li><strong>Validación de requisitos:</strong> Verificar que lo especificado es correcto</li>
+                            <li><strong>Aclarar ambigüedades:</strong> Técnica valiosa cuando los requisitos no están claros</li>
+                            <li><strong>Proporcionar contexto:</strong> Los usuarios entienden mejor con algo visual</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 9: Reuniones Facilitadas -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">👥</span>
+                    REUNIONES FACILITADAS: TRABAJO EN EQUIPO
+                </div>
+                <div class="contenido">
+                    <div class="ventajas-desventajas">
+                        <div class="ventajas">
+                            <div class="box-titulo">✅ VENTAJAS</div>
+                            <ul style="line-height: 1.8;">
+                                <li>Pueden intercambiar ideas y refinar conceptos</li>
+                                <li>Difícil de sacar a la superficie mediante entrevistas individuales</li>
+                                <li>Los requisitos en conflicto surgen desde el principio</li>
+                                <li>Permite a las partes reconocer dónde ocurren los conflictos</li>
+                                <li>Puede dar como resultado un conjunto de requisitos <strong>más rico y consistente</strong></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="desventajas">
+                            <div class="box-titulo">⚠️ PRECAUCIONES</div>
+                            <ul style="line-height: 1.8;">
+                                <li>Deben manejarse con <strong>cuidado</strong></li>
+                                <li>Evitar que las habilidades críticas se vean erosionadas por la lealtad del grupo</li>
+                                <li>Evitar que requisitos reflejen preocupaciones de unas pocas personas favorecidas</li>
+                                <li>No permitir que voces dominantes silencien a otros</li>
+                                <li>Necesita un facilitador experimentado</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 10: Especificación de Requisitos -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">📄</span>
+                    ESPECIFICACIÓN DE REQUISITOS
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>¿Qué es la Especificación?</strong>
+                        <br><br>
+                        Es el proceso de <strong>escribir los requisitos del usuario y del sistema</strong> en un documento de requisitos.
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">🎯 LO IDEAL vs LA REALIDAD</div>
+                        <p style="line-height: 1.7; margin-bottom: 10px;">
+                            <strong>IDEALMENTE:</strong> Los requisitos deben ser claros, inequívocos, fáciles de entender, completos y consistentes.
+                        </p>
+                        <p style="line-height: 1.7;">
+                            <strong>EN LA PRÁCTICA:</strong> Esto es casi <strong>imposible de lograr</strong>. Las partes interesadas interpretan los requisitos de diferentes maneras y existen conflictos e inconsistencias inherentes.
+                        </p>
+                    </div>
+                    
+                    <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #4CAF50;">
+                        <div style="font-weight: bold; color: #2e7d32; margin-bottom: 15px; font-size: 1.2em;">
+                            📝 FORMATOS DE ESPECIFICACIÓN
+                        </div>
+                        <ul style="line-height: 1.8; color: #333;">
+                            <li><strong>Requisitos de usuario:</strong> Casi siempre en lenguaje natural complementados con diagramas y tablas</li>
+                            <li><strong>Requisitos del sistema:</strong> Pueden usar lenguaje natural, formularios, gráficos o modelos matemáticos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="nota-importante" style="border-left-color: #d32f2f;">
+                        <div class="nota-titulo" style="color: #d32f2f;">⚠️ IMPORTANTE PARA REQUISITOS DE USUARIO</div>
+                        <ul style="margin-top: 10px; line-height: 1.7;">
+                            <li>Deben ser comprensibles para usuarios <strong>sin conocimientos técnicos detallados</strong></li>
+                            <li>Especificar solo el <strong>comportamiento externo</strong> del sistema</li>
+                            <li><strong>NO incluir</strong> detalles de arquitectura o diseño</li>
+                            <li><strong>NO usar</strong> jerga de software, notaciones estructuradas o formales</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #fff3e0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #ff6f00;">
+                        <div style="font-weight: bold; color: #ff6f00; margin-bottom: 15px; font-size: 1.2em;">
+                            📋 REQUISITOS DEL SISTEMA
+                        </div>
+                        <p style="line-height: 1.7; color: #333; margin-bottom: 12px;">
+                            Pueden utilizarse como parte del <strong>contrato</strong> para la implementación, por lo tanto deben ser una especificación <strong>completa y detallada</strong> de todo el sistema.
+                        </p>
+                        <p style="line-height: 1.7; color: #333;">
+                            Solo deberían describir el comportamiento externo del sistema y sus restricciones operativas.
+                        </p>
+                    </div>
+                    
+                    <div class="dificultades">
+                        <div style="font-size: 1.2em; font-weight: bold; color: #c62828; margin-bottom: 15px;">
+                            ❓ ¿POR QUÉ NO SE PUEDE EXCLUIR TODA LA INFORMACIÓN DE DISEÑO?
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">1. Arquitectura Inicial</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Es posible que deba diseñar una arquitectura inicial del sistema para ayudar a estructurar la especificación de requisitos. Los requisitos del sistema se organizan de acuerdo a los diferentes subsistemas.
+                            </p>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">2. Interoperabilidad</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Los sistemas deben interoperar con sistemas existentes, lo que restringe el diseño e impone requisitos al nuevo sistema.
+                            </p>
+                        </div>
+                        
+                        <div class="dificultad-item">
+                            <div class="dificultad-titulo">3. Requisitos No Funcionales</div>
+                            <p style="color: #333; line-height: 1.6;">
+                                Puede ser necesario el uso de una arquitectura específica para satisfacer requisitos no funcionales.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 11: Uso del Lenguaje Natural -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">💬</span>
+                    USO DEL LENGUAJE NATURAL
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        El lenguaje natural se ha utilizado para escribir requisitos de software desde la <strong>década de 1950</strong>.
+                    </div>
+                    
+                    <div class="ventajas-desventajas">
+                        <div class="ventajas">
+                            <div class="box-titulo">✅ VENTAJAS</div>
+                            <ul style="line-height: 1.8;">
+                                <li><strong>Expresivo:</strong> Permite describir situaciones complejas</li>
+                                <li><strong>Intuitivo:</strong> Fácil de entender para todos</li>
+                                <li><strong>Universal:</strong> Todo el mundo lo entiende</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="desventajas">
+                            <div class="box-titulo">❌ DESVENTAJAS</div>
+                            <ul style="line-height: 1.8;">
+                                <li><strong>Vago:</strong> Puede ser impreciso</li>
+                                <li><strong>Ambiguo:</strong> Múltiples interpretaciones posibles</li>
+                                <li>A pesar de propuestas alternativas, sigue siendo la forma <strong>más utilizada</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #1565c0; margin-bottom: 15px; text-align: center;">
+                            📝 RECOMENDACIONES PARA MINIMIZAR MALENTENDIDOS
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <span><strong>Inventar un formato estándar</strong> y asegurarse de que todas las definiciones se adhieran a ese formato.</span>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <span><strong>Usar el lenguaje consistentemente</strong> para distinguir entre requisitos obligatorios y deseables.</span>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <span><strong>Resaltar el texto</strong> para seleccionar las partes clave del requisito.</span>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <span><strong>No asumir</strong> que los lectores entienden el lenguaje técnico de ingeniería de software.</span>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checkmark">✓</span>
+                            <span><strong>Asociar una justificación</strong> con cada requisito del usuario siempre que sea posible.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 12: Especificaciones Estructuradas -->
+            <div class="seccion">
+                <div class="seccion-titulo">
+                    <span class="icono">📊</span>
+                    ESPECIFICACIONES ESTRUCTURADAS
+                </div>
+                <div class="contenido">
+                    <div class="definicion">
+                        <strong>¿Qué son?</strong>
+                        <br><br>
+                        Los requisitos se escriben de forma <strong>estándar</strong> en lugar de como texto de forma libre. Mantiene la expresividad del lenguaje natural, pero garantiza cierta <strong>uniformidad</strong>.
+                    </div>
+                    
+                    <div class="nota-importante">
+                        <div class="nota-titulo">💡 RECOMENDACIÓN</div>
+                        <p style="line-height: 1.7;">
+                            Robertson (2013) recomienda que los requisitos del usuario se escriban inicialmente en <strong>tarjetas, un requisito por tarjeta</strong>.
+                        </p>
+                    </div>
+                    
+                    <div style="background: #f3e5f5; padding: 25px; border-radius: 15px; border: 3px solid #9c27b0; margin: 20px 0;">
+                        <div style="font-size: 1.3em; font-weight: bold; color: #6a1b9a; margin-bottom: 20px; text-align: center;">
+                            📋 INFORMACIÓN A INCLUIR
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 12px 0; border-left: 5px solid #9c27b0;">
+                            <div style="font-weight: bold; color: #6a1b9a;">1. Descripción de la función o entidad</div>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 12px 0; border-left: 5px solid #9c27b0;">
+                            <div style="font-weight: bold; color: #6a1b9a;">2. Descripción de sus insumos y el origen</div>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 12px 0; border-left: 5px soli
